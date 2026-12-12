@@ -1,12 +1,13 @@
 
 with open("input", "r") as f:
-    input = f.readline()
+    inputs = f.readline()
 
-input = input.strip()
+inputs = inputs.strip()
+
 
 def pt_one():
     res = 0
-    for i in input:
+    for i in inputs:
         if i == "(":
             res += 1
         elif i == ")":
@@ -17,19 +18,17 @@ def pt_one():
 def pt_two():
     pos = 0
     res = 0
-    for i in input:
+    for i in inputs:
         if res == -1:
             return pos
         pos += 1
         if i == "(":
             res += 1
-            print(res)
         elif i == ")":
             res -=1
-            print(res)
     return pos
 
 
 if __name__ == "__main__":
-    # pt_one()
+    # print(pt_one())
     print(pt_two())
